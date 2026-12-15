@@ -7,6 +7,22 @@ import { useState } from "react";
 function App() {
   const [filtreVegetarien, setFiltreVegetarien] = useState(false);
   const [filtreEpuise, setFiltreEpuise] = useState(false);
+  const [recherche, setRecherche] = useState("");
+
+  const rechercheNormalisee = recherche.trim().toLocaleLowerCase();
+  const sections = CATEGORIES.map(({ id, titre }) => ({
+    id,
+    titre,
+    plats: menu.filter(
+      (plat) =>
+        plat.categorie === id &&
+        (!filtreVegetarien || plat.vegetarien) &&
+        (!filtreEpuise || plat.epuise) &&
+        (!rechercheNormalisee ||
+          plat.nom.toLocaleLowerCase().includes(rechercheNormalisee) ||
+          plat.description.toLocaleLowerCase().includes(rechercheNormalisee)),
+    ),
+  })).filter((section) => section.plats.length > 0);
 
 
   const [compteur, setCompteur] = useState({});
