@@ -19,6 +19,18 @@ h2 { margin-top: 32px; }
 
 /* La barre de filtres */
 .filtres { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.recherche { margin: 16px 0; }
+.recherche input {
+  width: 100%;
+  max-width: 420px;
+  padding: 10px 14px;
+  border: 1px solid var(--bord);
+  border-radius: 999px;
+  background: var(--carte);
+  color: var(--encre);
+  font: inherit;
+}
+.aucun-resultat { color: var(--doux); margin-top: 24px; }
 button {
   font: inherit;
   padding: 8px 16px;
