@@ -8,6 +8,8 @@ function App() {
   const [filtreVegetarien, setFiltreVegetarien] = useState(false);
   const [filtreEpuise, setFiltreEpuise] = useState(false);
 
+
+  
   return (
     <main>
       <Entete nom={NOM} slogan={SLOGAN} />
